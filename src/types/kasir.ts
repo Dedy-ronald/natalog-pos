@@ -1,8 +1,20 @@
+export type KategoriMenu =
+  | 'Kopi'
+  | 'Non Coffee'
+  | 'Mineral & Tea'
+  | 'Mocktail Coffee'
+  | 'Mocktail Non Coffee'
+  | 'Risol'
+  | 'Snacks'
+  | 'Mie & Nasi'
+  | 'Rice Bowl'
+  | 'Add-ons';
+
 export interface MenuItem {
   id: number;
   nama: string;
   harga: number;
-  kategori: 'Kopi' | 'Non-Kopi' | 'Makanan';
+  kategori: KategoriMenu;
 }
 
 export interface CartItem extends MenuItem {

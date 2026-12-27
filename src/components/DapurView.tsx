@@ -1,0 +1,62 @@
+import type { Order } from '../types/kasir';
+
+interface DapurViewProps {
+  antreanAktif: Order[];
+  onUbahStatus: (id: string, statusBaru: 'DIPROSES' | 'SELESAI') => void;
+}
+
+export default function DapurView({
+  antreanAktif,
+  onUbahStatus,
+}: DapurViewProps) {
+  return (
+    <main className="dapur-layout">
+      <h2>Antrean Pesanan Dapur</h2>
+      {antreanAktif.length === 0 ? (
+        <p>Belum ada pesanan aktif saat ini.</p>
+      ) : (
+        <div className="order-grid">
+          {antreanAktif.map((order) => (
+            <div
+              key={order.id}
+              className={`order-card status-${order.status.toLowerCase()}`}
+            >
+              <div className="order-header">
+                <strong>
+                  Antrean #{order.nomorAntrean} — {order.namaPelanggan}
+                </strong>
+                <span>{order.waktu}</span>
+              </div>
+              <ul>
+                {order.items.map((item) => (
+                  <li key={item.id}>
+                    {item.qty}x {item.nama}
+                  </li>
+                ))}
+              </ul>
+              <div className="order-actions">
+                {order.status === 'BARU' && (
+                  <button
+                    type="button"
+                    onClick={() => onUbahStatus(order.id, 'DIPROSES')}
+                  >
+                    Mulai Buat
+                  </button>
+                )}
+                {order.status === 'DIPROSES' && (
+                  <button
+                    type="button"
+                    className="btn-done"
+                    onClick={() => onUbahStatus(order.id, 'SELESAI')}
+                  >
+                    Selesai Disajikan
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
