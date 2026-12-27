@@ -1,3 +1,6 @@
+/* src/types/kasir.ts */
+import type { AddOn } from '../data/addOnData';
+
 export type KategoriMenu =
   | 'Kopi'
   | 'Non Coffee'
@@ -29,4 +32,10 @@ export interface Order {
   status: 'BARU' | 'DIPROSES' | 'SELESAI';
   tanggal?: string; // format YYYY-MM-DD, data lama belum punya
   waktu: string;
+}
+
+export interface CartItem extends MenuItem {
+  qty: number;
+  key: string; // pembeda baris: produk + add-on
+  addOns: AddOn[];
 }

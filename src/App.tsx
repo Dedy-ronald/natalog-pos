@@ -30,6 +30,8 @@ export default function App() {
           onTambahCart={kasir.tambahKeKeranjang}
           onKurangiCart={kasir.kurangiDariKeranjang}
           onBuatPesanan={kasir.buatPesanan}
+          onTambahQty={kasir.tambahQty}
+          onUbahAddOn={kasir.ubahAddOn}
         />
       )}
 

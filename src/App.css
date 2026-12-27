@@ -1,3 +1,4 @@
+/* src/App.css */
 .counter {
   font-size: 16px;
   padding: 5px 10px;
@@ -275,3 +276,5 @@ body { background-color: #f4f1ea; color: #2c221e; padding: 16px; }
   color: #ffffff;
   border-color: #5d4037;
 }
+
+.addon-list { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 0; }

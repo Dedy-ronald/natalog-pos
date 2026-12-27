@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { CartItem, KategoriMenu, MenuItem } from '../types/kasir';
+import { addOnUntuk, type AddOn } from '../data/addOnData';
+import { hargaSatuan } from '../utils/harga';
 
 const DAFTAR_KATEGORI: ('Semua' | KategoriMenu)[] = [
   'Semua',
@@ -21,7 +23,9 @@ interface KasirViewProps {
   nomorAntreanBerikutnya: number;
   onNamaChange: (nama: string) => void;
   onTambahCart: (menu: MenuItem) => void;
-  onKurangiCart: (id: number) => void;
+  onKurangiCart: (key: string) => void;
+  onTambahQty: (key: string) => void;
+  onUbahAddOn: (key: string, addOn: AddOn) => void;
   onBuatPesanan: (e: React.FormEvent) => void;
 }
 
@@ -33,6 +37,8 @@ export default function KasirView({
   onNamaChange,
   onTambahCart,
   onKurangiCart,
+  onTambahQty,
+  onUbahAddOn,
   onBuatPesanan,
 }: KasirViewProps) {
   const [selectedKategori, setSelectedKategori] = useState<'Semua' | KategoriMenu>('Semua');
@@ -48,7 +54,7 @@ export default function KasirView({
     return cocokKategori && cocokNama;
   });
 
-  const totalHarga = cart.reduce((sum, item) => sum + item.harga * item.qty, 0);
+  const totalHarga = cart.reduce((sum, item) => sum + hargaSatuan(item) * item.qty, 0);
 
   return (
     <main className="kasir-layout">
@@ -152,26 +158,36 @@ export default function KasirView({
           {cart.length === 0 ? (
             <p>Klik menu di samping untuk menambah pesanan.</p>
           ) : (
-            cart.map((item) => (
-              <div key={item.id} className="cart-row">
-                <div>
-                  <strong>{item.nama}</strong>
-                  <br />
-                  <small>
-                    Rp {(item.harga * item.qty).toLocaleString('id-ID')}
-                  </small>
+              cart.map((item) => (
+              <div key={item.key} className="cart-item">
+                <div className="cart-row">
+                  <div>
+                    <strong>{item.nama}</strong>
+                    <br />
+                    <small>
+                      Rp {(hargaSatuan(item) * item.qty).toLocaleString('id-ID')}
+                    </small>
+                  </div>
+                  <div className="qty-controls">
+                    <button type="button" onClick={() => onKurangiCart(item.key)}>-</button>
+                    <span> {item.qty} </span>
+                    <button type="button" onClick={() => onTambahQty(item.key)}>+</button>
+                  </div>
                 </div>
-                <div className="qty-controls">
-                  <button
-                    type="button"
-                    onClick={() => onKurangiCart(item.id)}
-                  >
-                    -
-                  </button>
-                  <span> {item.qty} </span>
-                  <button type="button" onClick={() => onTambahCart(item)}>
-                    +
-                  </button>
+                <div className="addon-list">
+                  {addOnUntuk(item.kategori).map((addOn) => {
+                    const aktif = item.addOns.some((a) => a.id === addOn.id);
+                    return (
+                      <button
+                        key={addOn.id}
+                        type="button"
+                        className={`cat-btn ${aktif ? 'active' : ''}`}
+                        onClick={() => onUbahAddOn(item.key, addOn)}
+                      >
+                        {aktif ? '✓' : '+'} {addOn.nama}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ))

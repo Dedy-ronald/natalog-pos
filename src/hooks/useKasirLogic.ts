@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react';
 import type { CartItem, MenuItem, Order } from '../types/kasir';
 import { tanggalKerja } from '../utils/tanggal';
+import type { AddOn } from '../data/addOnData';
+import { hargaSatuan } from '../utils/harga';
+
+const buatKey = (id: number, addOns: AddOn[]) =>
+  [id, ...addOns.map((a) => a.id).sort()].join('|');
 
 export function useKasirLogic() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [namaPelanggan, setNamaPelanggan] = useState('');
-
   const [orders, setOrders] = useState<Order[]>(() => {
     const saved = localStorage.getItem('notalog_orders');
     return saved ? JSON.parse(saved) : [];
@@ -15,31 +19,64 @@ export function useKasirLogic() {
     localStorage.setItem('notalog_orders', JSON.stringify(orders));
   }, [orders]);
 
-  const tambahKeKeranjang = (menu: MenuItem) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === menu.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === menu.id ? { ...item, qty: item.qty + 1 } : item
-        );
-      }
-      return [...prev, { ...menu, qty: 1 }];
-    });
+    const tambahKeKeranjang = (menu: MenuItem) => {
+    const key = buatKey(menu.id, []);
+    setCart((prev) =>
+      prev.some((item) => item.key === key)
+        ? prev.map((item) =>
+            item.key === key ? { ...item, qty: item.qty + 1 } : item
+          )
+        : [...prev, { ...menu, key, addOns: [], qty: 1 }]
+    );
   };
 
-  const kurangiDariKeranjang = (id: number) => {
+  const tambahQty = (key: string) => {
+    setCart((prev) =>
+      prev.map((item) =>
+        item.key === key ? { ...item, qty: item.qty + 1 } : item
+      )
+    );
+  };
+
+  const kurangiDariKeranjang = (key: string) => {
     setCart((prev) =>
       prev
-        .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
+        .map((item) => (item.key === key ? { ...item, qty: item.qty - 1 } : item))
         .filter((item) => item.qty > 0)
     );
+  };
+
+  // memindahkan 1 porsi ke baris dengan add-on yang baru
+  const ubahAddOn = (key: string, addOn: AddOn) => {
+    setCart((prev) => {
+      const asal = prev.find((item) => item.key === key);
+      if (!asal) return prev;
+
+      const sudahAda = asal.addOns.some((a) => a.id === addOn.id);
+      const addOns = sudahAda
+        ? asal.addOns.filter((a) => a.id !== addOn.id)
+        : [...asal.addOns, addOn];
+      const keyBaru = buatKey(asal.id, addOns);
+      const barisSudahAda = prev.some((item) => item.key === keyBaru);
+
+      return prev.flatMap((item) => {
+        if (item.key === key) {
+          const sisa = item.qty > 1 ? [{ ...item, qty: item.qty - 1 }] : [];
+          return barisSudahAda
+            ? sisa
+            : [...sisa, { ...asal, key: keyBaru, addOns, qty: 1 }];
+        }
+        if (item.key === keyBaru) return [{ ...item, qty: item.qty + 1 }];
+        return [item];
+      });
+    });
   };
 
   const buatPesanan = (e: React.FormEvent) => {
     e.preventDefault();
     if (cart.length === 0 || !namaPelanggan.trim()) return;
 
-    const totalHarga = cart.reduce((sum, item) => sum + item.harga * item.qty, 0);
+    const totalHarga = cart.reduce((sum, item) => sum + hargaSatuan(item) * item.qty, 0);;
     const pesananBaru: Order = {
       id: Date.now().toString(),
       nomorAntrean: orders.length + 1,
@@ -94,5 +131,8 @@ export function useKasirLogic() {
     buatPesanan,
     ubahStatusPesanan,
     resetHarian,
+    tambahQty,
+    ubahAddOn,
   };
+  
 }
