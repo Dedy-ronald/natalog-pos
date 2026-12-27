@@ -7,8 +7,7 @@ export type KategoriMenu =
   | 'Risol'
   | 'Snacks'
   | 'Mie & Nasi'
-  | 'Rice Bowl'
-  | 'Add-ons';
+  | 'Rice Bowl';
 
 export interface MenuItem {
   id: number;
@@ -28,5 +27,6 @@ export interface Order {
   items: CartItem[];
   total: number;
   status: 'BARU' | 'DIPROSES' | 'SELESAI';
+  tanggal?: string; // format YYYY-MM-DD, data lama belum punya
   waktu: string;
 }

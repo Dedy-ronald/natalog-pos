@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { MENU_PROFITCO } from './data/menuData';
 import { useKasirLogic } from './hooks/useKasirLogic';
-import Header from './components/header';
-import Footer from './components/footer';
-import KasirView from './components/Kasirview';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import KasirView from './components/KasirView';
 import DapurView from './components/DapurView';
 import OwnerView from './components/OwnerView';
 import './App.css';

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { CartItem, MenuItem, Order } from '../types/kasir';
+import { tanggalKerja } from '../utils/tanggal';
 
 export function useKasirLogic() {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -46,6 +47,7 @@ export function useKasirLogic() {
       items: cart,
       total: totalHarga,
       status: 'BARU',
+      tanggal: tanggalKerja(),
       waktu: new Date().toLocaleTimeString('id-ID', {
         hour: '2-digit',
         minute: '2-digit',

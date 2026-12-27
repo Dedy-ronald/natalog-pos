@@ -66,8 +66,4 @@ export const MENU_PROFITCO: MenuItem[] = [
   { id: 46, nama: 'Rice Bowl Ayam Sambal Geprek', harga: 22000, kategori: 'Rice Bowl' },
   { id: 47, nama: 'Rice Bowl Ayam Sambal Matah', harga: 22000, kategori: 'Rice Bowl' },
   { id: 48, nama: 'Rice Bowl Sosis Asam Manis', harga: 20000, kategori: 'Rice Bowl' },
-
-    // --- ADD-ONS / TAMBAHAN ---
-  { id: 49, nama: 'Tambah Saos Mentai', harga: 5000, kategori: 'Add-ons' },
-  { id: 50, nama: 'Extra Ice', harga: 2000, kategori: 'Add-ons' },
 ];

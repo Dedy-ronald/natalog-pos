@@ -12,7 +12,6 @@ const DAFTAR_KATEGORI: ('Semua' | KategoriMenu)[] = [
   'Snacks',
   'Mie & Nasi',
   'Rice Bowl',
-  'Add-ons',
 ];
 
 interface KasirViewProps {
