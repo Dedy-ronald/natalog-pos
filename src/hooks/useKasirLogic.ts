@@ -1,3 +1,4 @@
+// src/hooks/useKasirLogic.ts
 import { useState, useEffect } from 'react';
 import type { CartItem, InfoPesanan, MenuItem, Order } from '../types/kasir';
 import { tanggalKerja } from '../utils/tanggal';

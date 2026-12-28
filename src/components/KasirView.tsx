@@ -1,3 +1,4 @@
+// src/components/Kasirview.tsx
 import { useState } from 'react';
 import type { CartItem, InfoPesanan, KategoriMenu, MenuItem } from '../types/kasir';
 import { addOnUntuk, type AddOn } from '../data/addOnData';
@@ -118,6 +119,8 @@ export default function KasirView({
           required
         />
 
+        <InfoPesananForm info={info} onChange={onInfoChange}/>
+        
         <div className="cart-items">
           {cart.length === 0 ? (
             <p>Klik menu di samping untuk menambah pesanan.</p>
@@ -167,7 +170,7 @@ export default function KasirView({
           type="submit"
           className="btn-primary"
           disabled={cart.length === 0 || !namaPelanggan.trim()}
-        > <InfoPesananForm info={info} onChange={onInfoChange} />
+        >
           Buat Pesanan
         </button>
       </form>
