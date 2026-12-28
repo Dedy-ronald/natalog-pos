@@ -1,9 +1,10 @@
 // src/hooks/useKasirLogic.ts
 import { useState, useEffect } from 'react';
-import type { CartItem, InfoPesanan, MenuItem, Order } from '../types/kasir';
+import type { CartItem, InfoPesanan, MenuItem, Order, Pembayaran } from '../types/kasir';
 import { tanggalKerja } from '../utils/tanggal';
 import type { AddOn } from '../data/addOnData';
 import { hargaSatuan } from '../utils/harga';
+
 
 const buatKey = (id: number, addOns: AddOn[]) =>
   [id, ...addOns.map((a) => a.id).sort()].join('|');
@@ -75,8 +76,7 @@ export function useKasirLogic() {
     });
   };
 
-  const buatPesanan = (e: React.FormEvent) => {
-    e.preventDefault();
+    const buatPesanan = (bayar: Pembayaran) => {
     if (cart.length === 0 || !namaPelanggan.trim()) return;
 
     const totalHarga = cart.reduce((sum, item) => sum + hargaSatuan(item) * item.qty, 0);;
@@ -86,6 +86,7 @@ export function useKasirLogic() {
       namaPelanggan: namaPelanggan.trim(),
       ...info,
       nomorMeja: info.tipeLayanan === 'DINE_IN' ? info.nomorMeja.trim() : '',
+      ...bayar,
       items: cart,
       total: totalHarga,
       status: 'BARU',
