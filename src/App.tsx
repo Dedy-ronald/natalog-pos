@@ -20,37 +20,28 @@ export default function App() {
         onTabChange={setActiveTab}
       />
 
-      {activeTab === 'KASIR' && (
+            {activeTab === 'KASIR' && (
         <KasirView
           menuList={MENU_PROFITCO}
           cart={kasir.cart}
           namaPelanggan={kasir.namaPelanggan}
-          nomorAntreanBerikutnya={kasir.orders.length + 1}
+          nomorAntreanBerikutnya={kasir.nomorAntreanBerikutnya}
           onNamaChange={kasir.setNamaPelanggan}
           onTambahCart={kasir.tambahKeKeranjang}
           onKurangiCart={kasir.kurangiDariKeranjang}
-          onBuatPesanan={kasir.buatPesanan}
           onTambahQty={kasir.tambahQty}
           onUbahAddOn={kasir.ubahAddOn}
+          onBuatPesanan={kasir.buatPesanan}
           info={kasir.info}
           onInfoChange={kasir.setInfo}
         />
       )}
 
       {activeTab === 'DAPUR' && (
-        <DapurView
-          antreanAktif={kasir.antreanAktif}
-          onUbahStatus={kasir.ubahStatusPesanan}
-        />
+        <DapurView antreanAktif={kasir.antreanAktif} onUbahStatus={kasir.ubahStatusPesanan} />
       )}
 
-      {activeTab === 'OWNER' && (
-        <OwnerView
-          pesananSelesai={kasir.pesananSelesai}
-          onResetHarian={kasir.resetHarian}
-        />
-      )}
-
+      {activeTab === 'OWNER' && <OwnerView pesananSelesai={kasir.pesananSelesai} />}
       <Footer />
     </div>
   );

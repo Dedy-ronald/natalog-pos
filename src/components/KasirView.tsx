@@ -1,3 +1,4 @@
+// src/components/Kasirview.tsx
 import { useState } from 'react';
 import type { CartItem, InfoPesanan, KategoriMenu, MenuItem, Pembayaran } from '../types/kasir';
 import { addOnUntuk, type AddOn } from '../data/addOnData';

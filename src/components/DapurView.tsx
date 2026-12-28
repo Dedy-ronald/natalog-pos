@@ -1,3 +1,4 @@
+// src/components/DapurView.tsx
 import type { Order } from '../types/kasir';
 
 interface DapurViewProps {
@@ -27,13 +28,22 @@ export default function DapurView({
                 </strong>
                 <span>{order.waktu}</span>
               </div>
+              <p>
+                <strong>
+                  {order.tipeLayanan === 'TAKE_AWAY'
+                    ? 'Take away'
+                    : `Dine-in, meja ${order.nomorMeja || '-'}`}
+                </strong>
+              </p>
               <ul>
-                {order.items.map((item) => (
-                  <li key={item.id}>
+                {order.items.map((item, i) => (
+                  <li key={item.key ?? i}>
                     {item.qty}x {item.nama}
+                    {item.addOns?.map((a) => ` + ${a.nama}`)}
                   </li>
                 ))}
               </ul>
+              {order.catatan && <p>Catatan: {order.catatan}</p>}
               <div className="order-actions">
                 {order.status === 'BARU' && (
                   <button

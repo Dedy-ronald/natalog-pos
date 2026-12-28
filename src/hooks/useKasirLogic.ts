@@ -75,14 +75,16 @@ export function useKasirLogic() {
       });
     });
   };
+  const pesananHariIni = orders.filter((o) => o.tanggal === tanggalKerja());
+  const nomorAntreanBerikutnya = pesananHariIni.length + 1;
 
-    const buatPesanan = (bayar: Pembayaran) => {
+  const buatPesanan = (bayar: Pembayaran) => {
     if (cart.length === 0 || !namaPelanggan.trim()) return;
 
-    const totalHarga = cart.reduce((sum, item) => sum + hargaSatuan(item) * item.qty, 0);;
+    const totalHarga = cart.reduce((sum, item) => sum + hargaSatuan(item) * item.qty, 0);
     const pesananBaru: Order = {
       id: Date.now().toString(),
-      nomorAntrean: orders.length + 1,
+      nomorAntrean: nomorAntreanBerikutnya,
       namaPelanggan: namaPelanggan.trim(),
       ...info,
       nomorMeja: info.tipeLayanan === 'DINE_IN' ? info.nomorMeja.trim() : '',
@@ -91,19 +93,14 @@ export function useKasirLogic() {
       total: totalHarga,
       status: 'BARU',
       tanggal: tanggalKerja(),
-      waktu: new Date().toLocaleTimeString('id-ID', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
     };
 
     setOrders([...orders, pesananBaru]);
     setCart([]);
     setNamaPelanggan('');
-    setInfo(INFO_AWAL)
-    alert(
-      `Pesanan Antrean #${pesananBaru.nomorAntrean} (${pesananBaru.namaPelanggan}) masuk ke Dapur!`
-    );
+    setInfo(INFO_AWAL);
+    alert(`Pesanan Antrean #${pesananBaru.nomorAntrean} (${pesananBaru.namaPelanggan}) masuk ke Dapur!`);
   };
 
   const ubahStatusPesanan = (id: string, statusBaru: 'DIPROSES' | 'SELESAI') => {
@@ -112,36 +109,13 @@ export function useKasirLogic() {
     );
   };
 
-  const resetHarian = () => {
-    if (
-      window.confirm(
-        'Yakin ingin menutup kasir hari ini? Semua data transaksi akan dihapus dan nomor antrean direset ke #1.'
-      )
-    ) {
-      setOrders([]);
-      localStorage.removeItem('notalog_orders');
-    }
-  };
-
   const antreanAktif = orders.filter((o) => o.status !== 'SELESAI');
-  const pesananSelesai = orders.filter((o) => o.status === 'SELESAI');
+  const pesananSelesai = pesananHariIni.filter((o) => o.status === 'SELESAI');
 
   return {
-    cart,
-    namaPelanggan,
-    setNamaPelanggan,
-    orders,
-    antreanAktif,
-    pesananSelesai,
-    tambahKeKeranjang,
-    kurangiDariKeranjang,
-    buatPesanan,
-    ubahStatusPesanan,
-    resetHarian,
-    tambahQty,
-    ubahAddOn,
-    info,
-    setInfo,
+    cart, namaPelanggan, setNamaPelanggan, info, setInfo,
+    nomorAntreanBerikutnya, antreanAktif, pesananSelesai,
+    tambahKeKeranjang, tambahQty, kurangiDariKeranjang, ubahAddOn,
+    buatPesanan, ubahStatusPesanan,
   };
-  
 }
