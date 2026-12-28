@@ -117,3 +117,6 @@ body { background: #f5f1e8; color: #1f1f1f; }
     background: #1e3d2f; color: #fff; font-weight: 700; text-decoration: none;
   }
 }
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }

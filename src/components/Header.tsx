@@ -1,3 +1,4 @@
+// src/components/header.tsx
 import { TOKO_CONFIG } from '../config/tokoConfig';
 
 interface HeaderProps {
@@ -13,8 +14,9 @@ export default function Header({
 }: HeaderProps) {
   return (
     <header className="header">
-      <h1>
-        {TOKO_CONFIG.ikonUsaha} Kasir {TOKO_CONFIG.namaUsaha}
+      <h1 className="brand">
+        <img src={TOKO_CONFIG.logo} alt={`Logo ${TOKO_CONFIG.namaUsaha}`} />
+        <span>Kasir {TOKO_CONFIG.namaUsaha}</span>
       </h1>
       <nav className="nav-tabs">
         <button

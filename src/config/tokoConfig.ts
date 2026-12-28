@@ -1,5 +1,6 @@
+// src/config/tokoConfig.ts
 export const TOKO_CONFIG = {
   namaUsaha: 'profit.co',
-  ikonUsaha: '☕',
+  logo: '/logo-profitco.jpeg',
   brandSistem: 'Notalog',
 };
