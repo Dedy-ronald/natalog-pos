@@ -32,6 +32,8 @@ export default function App() {
           onBuatPesanan={kasir.buatPesanan}
           onTambahQty={kasir.tambahQty}
           onUbahAddOn={kasir.ubahAddOn}
+          info={kasir.info}
+          onInfoChange={kasir.setInfo}
         />
       )}
 

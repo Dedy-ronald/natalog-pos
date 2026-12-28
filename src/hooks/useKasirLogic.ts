@@ -1,15 +1,17 @@
 import { useState, useEffect } from 'react';
-import type { CartItem, MenuItem, Order } from '../types/kasir';
+import type { CartItem, InfoPesanan, MenuItem, Order } from '../types/kasir';
 import { tanggalKerja } from '../utils/tanggal';
 import type { AddOn } from '../data/addOnData';
 import { hargaSatuan } from '../utils/harga';
 
 const buatKey = (id: number, addOns: AddOn[]) =>
   [id, ...addOns.map((a) => a.id).sort()].join('|');
+const INFO_AWAL: InfoPesanan = { tipeLayanan: 'DINE_IN', nomorMeja: '', catatan: '' };
 
 export function useKasirLogic() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [namaPelanggan, setNamaPelanggan] = useState('');
+  const [info, setInfo] = useState<InfoPesanan>(INFO_AWAL);
   const [orders, setOrders] = useState<Order[]>(() => {
     const saved = localStorage.getItem('notalog_orders');
     return saved ? JSON.parse(saved) : [];
@@ -81,6 +83,8 @@ export function useKasirLogic() {
       id: Date.now().toString(),
       nomorAntrean: orders.length + 1,
       namaPelanggan: namaPelanggan.trim(),
+      ...info,
+      nomorMeja: info.tipeLayanan === 'DINE_IN' ? info.nomorMeja.trim() : '',
       items: cart,
       total: totalHarga,
       status: 'BARU',
@@ -94,6 +98,7 @@ export function useKasirLogic() {
     setOrders([...orders, pesananBaru]);
     setCart([]);
     setNamaPelanggan('');
+    setInfo(INFO_AWAL)
     alert(
       `Pesanan Antrean #${pesananBaru.nomorAntrean} (${pesananBaru.namaPelanggan}) masuk ke Dapur!`
     );
@@ -133,6 +138,8 @@ export function useKasirLogic() {
     resetHarian,
     tambahQty,
     ubahAddOn,
+    info,
+    setInfo,
   };
   
 }

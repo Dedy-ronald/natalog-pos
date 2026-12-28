@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import type { CartItem, KategoriMenu, MenuItem } from '../types/kasir';
+import type { CartItem, InfoPesanan, KategoriMenu, MenuItem } from '../types/kasir';
 import { addOnUntuk, type AddOn } from '../data/addOnData';
 import { hargaSatuan } from '../utils/harga';
+import InfoPesananForm from './InfoPesananForm';
 
 const DAFTAR_KATEGORI: ('Semua' | KategoriMenu)[] = [
   'Semua',
@@ -27,6 +28,8 @@ interface KasirViewProps {
   onTambahQty: (key: string) => void;
   onUbahAddOn: (key: string, addOn: AddOn) => void;
   onBuatPesanan: (e: React.FormEvent) => void;
+  info: InfoPesanan;
+  onInfoChange: (info: InfoPesanan) => void;
 }
 
 export default function KasirView({
@@ -40,6 +43,8 @@ export default function KasirView({
   onTambahQty,
   onUbahAddOn,
   onBuatPesanan,
+  info,
+  onInfoChange,
 }: KasirViewProps) {
   const [selectedKategori, setSelectedKategori] = useState<'Semua' | KategoriMenu>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
@@ -203,7 +208,7 @@ export default function KasirView({
           type="submit"
           className="btn-primary"
           disabled={cart.length === 0 || !namaPelanggan.trim()}
-        >
+        > <InfoPesananForm info={info} onChange={onInfoChange} />
           Buat Pesanan
         </button>
       </form>

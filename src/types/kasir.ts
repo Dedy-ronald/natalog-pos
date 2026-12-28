@@ -23,7 +23,13 @@ export interface CartItem extends MenuItem {
   qty: number;
 }
 
-export interface Order {
+export interface InfoPesanan {
+  tipeLayanan: 'DINE_IN' | 'TAKE_AWAY';
+  nomorMeja: string;
+  catatan: string;
+}
+
+export interface Order extends Partial<InfoPesanan> {
   id: string;
   nomorAntrean: number;
   namaPelanggan: string;
