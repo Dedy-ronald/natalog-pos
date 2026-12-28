@@ -48,7 +48,6 @@ export default function KasirView({
 }: KasirViewProps) {
   const [selectedKategori, setSelectedKategori] = useState<'Semua' | KategoriMenu>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const filteredMenu = menuList.filter((item) => {
     const cocokKategori =
@@ -75,61 +74,21 @@ export default function KasirView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-
-            <div className="filter-wrapper">
+          </div>
+        
+          <div className="category-bar">
+            {DAFTAR_KATEGORI.map((kat) => (
               <button
+                key={kat}
                 type="button"
-                className={`filter-icon-btn ${
-                  selectedKategori !== 'Semua' ? 'has-filter' : ''
-                }`}
-                onClick={() => setIsFilterOpen(!isFilterOpen)}
-                title="Filter Kategori"
+                className={`cat-btn ${selectedKategori === kat ? 'active' : ''}`}
+                onClick={() => setSelectedKategori(kat)}
               >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="4" y1="6" x2="20" y2="6" />
-                  <circle cx="8" cy="6" r="2.5" fill="currentColor" />
-                  <line x1="4" y1="12" x2="20" y2="12" />
-                  <circle cx="16" cy="12" r="2.5" fill="currentColor" />
-                  <line x1="4" y1="18" x2="20" y2="18" />
-                  <circle cx="10" cy="18" r="2.5" fill="currentColor" />
-                </svg>
-                {selectedKategori !== 'Semua' && (
-                  <span className="active-filter-label">{selectedKategori}</span>
-                )}
+                {kat}
               </button>
-
-              {isFilterOpen && (
-                <div className="filter-dropdown">
-                  {DAFTAR_KATEGORI.map((kat) => (
-                    <button
-                      key={kat}
-                      type="button"
-                      className={`dropdown-item ${
-                        selectedKategori === kat ? 'active' : ''
-                      }`}
-                      onClick={() => {
-                        setSelectedKategori(kat);
-                        setIsFilterOpen(false);
-                      }}
-                    >
-                      {kat}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            ))}
           </div>
         </div>
-
         {filteredMenu.length === 0 ? (
           <p>Menu tidak ditemukan. Coba kata kunci atau kategori lain.</p>
         ) : (
@@ -149,7 +108,7 @@ export default function KasirView({
         )}
       </section>
 
-      <form className="cart-section" onSubmit={onBuatPesanan}>
+      <form id="keranjang" className="cart-section" onSubmit={onBuatPesanan}>
         <h2>Pesanan Baru (Antrean #{nomorAntreanBerikutnya})</h2>
         <input
           type="text"
@@ -212,6 +171,14 @@ export default function KasirView({
           Buat Pesanan
         </button>
       </form>
+
+      {cart.length > 0 && (
+        <a href="#keranjang" className="cart-melayang">
+          <span>{cart.reduce((n, item) => n + item.qty, 0)} item</span>
+          <span>Rp {totalHarga.toLocaleString('id-ID')}</span>
+        </a>
+      )}
+
     </main>
   );
 }
