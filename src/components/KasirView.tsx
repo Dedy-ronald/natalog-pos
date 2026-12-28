@@ -4,6 +4,7 @@ import type { CartItem, InfoPesanan, KategoriMenu, MenuItem, Pembayaran } from '
 import { addOnUntuk, type AddOn } from '../data/addOnData';
 import { hargaSatuan } from '../utils/harga';
 import InfoPesananForm from './InfoPesananForm';
+import { useStokHabis } from '../hooks/useStokHabis';
 
 const DAFTAR_KATEGORI: ('Semua' | KategoriMenu)[] = [
   'Semua', 'Kopi', 'Non Coffee', 'Mineral & Tea', 'Mocktail Coffee',
@@ -34,6 +35,8 @@ export default function KasirView({
   const [searchQuery, setSearchQuery] = useState('');
   const [metode, setMetode] = useState<'TUNAI' | 'QRIS'>('TUNAI');
   const [uang, setUang] = useState('');
+  const { habis, ubahHabis } = useStokHabis();
+  const [aturStok, setAturStok] = useState(false);
 
   const filteredMenu = menuList.filter(
     (item) =>
@@ -67,6 +70,13 @@ export default function KasirView({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
+          <button
+            type="button"
+            className={`cat-btn ${aturStok ? 'active' : ''}`}
+            onClick={() => setAturStok(!aturStok)}
+          >
+            {aturStok ? 'Selesai atur stok' : 'Atur stok'}
+          </button>
           <div className="category-bar">
             {DAFTAR_KATEGORI.map((kat) => (
               <button
@@ -85,13 +95,23 @@ export default function KasirView({
           <p>Menu tidak ditemukan.</p>
         ) : (
           <div className="menu-grid">
-            {filteredMenu.map((item) => (
-              <div key={item.id} className="menu-card" onClick={() => onTambahCart(item)}>
-                <span className="badge">{item.kategori}</span>
-                <h3>{item.nama}</h3>
-                <p>Rp {item.harga.toLocaleString('id-ID')}</p>
-              </div>
-            ))}
+            {filteredMenu.map((item) => {
+              const kosong = habis.includes(item.id);
+              return (
+                <div
+                  key={item.id}
+                  className={`menu-card ${kosong ? 'habis' : ''}`}
+                  onClick={() => {
+                    if (aturStok) ubahHabis(item.id);
+                    else if (!kosong) onTambahCart(item);
+                  }}
+                >
+                  <span className="badge">{kosong ? 'Habis' : item.kategori}</span>
+                  <h3>{item.nama}</h3>
+                  <p>Rp {item.harga.toLocaleString('id-ID')}</p>
+                </div>
+              );
+            })}
           </div>
         )}
       </section>
