@@ -123,3 +123,5 @@ body { background: #f5f1e8; color: #1f1f1f; }
 
 .menu-section { min-width: 0; }
 .menu-header-bar .category-bar { width: 100%; margin-bottom: 0; }
+
+.order-actions button.btn-batal { background: #c62828; margin-top: 8px; }

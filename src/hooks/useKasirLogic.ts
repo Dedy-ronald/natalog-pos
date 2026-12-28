@@ -103,19 +103,26 @@ export function useKasirLogic() {
     alert(`Pesanan Antrean #${pesananBaru.nomorAntrean} (${pesananBaru.namaPelanggan}) masuk ke Dapur!`);
   };
 
-  const ubahStatusPesanan = (id: string, statusBaru: 'DIPROSES' | 'SELESAI') => {
+    const ubahStatusPesanan = (id: string, statusBaru: 'DIPROSES' | 'SELESAI') => {
+      setOrders((prev) =>
+        prev.map((ord) => (ord.id === id ? { ...ord, status: statusBaru } : ord))
+      );
+    };
+    
+    const batalkanPesanan = (id: string) => {
+    const alasan = window.prompt('Alasan pembatalan?')?.trim();
+    if (!alasan) return;
     setOrders((prev) =>
-      prev.map((ord) => (ord.id === id ? { ...ord, status: statusBaru } : ord))
+      prev.map((o) => (o.id === id ? { ...o, status: 'BATAL', alasanBatal: alasan } : o))
     );
   };
 
-  const antreanAktif = orders.filter((o) => o.status !== 'SELESAI');
-  const pesananSelesai = pesananHariIni.filter((o) => o.status === 'SELESAI');
+  const antreanAktif = orders.filter((o) => o.status === 'BARU' || o.status === 'DIPROSES');
 
   return {
     cart, namaPelanggan, setNamaPelanggan, info, setInfo,
-    nomorAntreanBerikutnya, antreanAktif, pesananSelesai,
+    nomorAntreanBerikutnya, antreanAktif, pesananHariIni,
     tambahKeKeranjang, tambahQty, kurangiDariKeranjang, ubahAddOn,
-    buatPesanan, ubahStatusPesanan,
+    buatPesanan, ubahStatusPesanan, batalkanPesanan,
   };
 }

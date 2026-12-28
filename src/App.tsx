@@ -37,11 +37,17 @@ export default function App() {
         />
       )}
 
-      {activeTab === 'DAPUR' && (
-        <DapurView antreanAktif={kasir.antreanAktif} onUbahStatus={kasir.ubahStatusPesanan} />
+            {activeTab === 'DAPUR' && (
+        <DapurView
+          antreanAktif={kasir.antreanAktif}
+          onUbahStatus={kasir.ubahStatusPesanan}
+          onBatal={kasir.batalkanPesanan}
+        />
       )}
 
-      {activeTab === 'OWNER' && <OwnerView pesananSelesai={kasir.pesananSelesai} />}
+      {activeTab === 'OWNER' && (
+        <OwnerView pesananHariIni={kasir.pesananHariIni} onBatal={kasir.batalkanPesanan} />
+      )}
       <Footer />
     </div>
   );

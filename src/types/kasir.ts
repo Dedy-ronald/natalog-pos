@@ -36,7 +36,8 @@ export interface Order extends Partial<InfoPesanan>, Partial<Pembayaran> {
   namaPelanggan: string;
   items: CartItem[];
   total: number;
-  status: 'BARU' | 'DIPROSES' | 'SELESAI';
+  status: 'BARU' | 'DIPROSES' | 'SELESAI' | 'BATAL';
+  alasanBatal?: string;
   tanggal?: string;
   waktu: string;
 }

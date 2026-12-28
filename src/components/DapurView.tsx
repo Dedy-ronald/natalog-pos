@@ -4,11 +4,13 @@ import type { Order } from '../types/kasir';
 interface DapurViewProps {
   antreanAktif: Order[];
   onUbahStatus: (id: string, statusBaru: 'DIPROSES' | 'SELESAI') => void;
+  onBatal: (id: string) => void
 }
 
 export default function DapurView({
   antreanAktif,
   onUbahStatus,
+  onBatal,
 }: DapurViewProps) {
   return (
     <main className="dapur-layout">
@@ -45,6 +47,9 @@ export default function DapurView({
               </ul>
               {order.catatan && <p>Catatan: {order.catatan}</p>}
               <div className="order-actions">
+                <button type="button" className="btn-batal" onClick={() => onBatal(order.id)}>
+                  Batalkan
+                </button>
                 {order.status === 'BARU' && (
                   <button
                     type="button"
