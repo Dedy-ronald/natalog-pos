@@ -1,3 +1,4 @@
+// src/components/OwnerView.tsx
 import { useState } from 'react';
 import type { Order } from '../types/kasir';
 import { usePengeluaran } from '../hooks/usePengeluaran';
@@ -35,82 +36,66 @@ export default function OwnerView({ orders, onBatal }: Props) {
     setNominal('');
   };
 
+  const perMetode = (m: 'TUNAI' | 'QRIS') => jumlah(sah.filter((o) => o.metodeBayar === m));
+  const kotak = [
+    ['Tunai', perMetode('TUNAI')], ['QRIS', perMetode('QRIS')],
+    ['Pengeluaran', totalBiaya], ['Laba bersih', omzet - totalBiaya],
+  ] as const;
+
   return (
     <main className="owner-layout">
       <h2>Rekap Penjualan</h2>
       <div className="addon-list">
         {(['HARI', 'BULAN'] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            className={`cat-btn ${mode === m ? 'active' : ''}`}
-            onClick={() => setMode(m)}
-          >
+          <button key={m} type="button" className={`cat-btn ${mode === m ? 'active' : ''}`}
+            onClick={() => setMode(m)}>
             {m === 'HARI' ? 'Per hari' : 'Per bulan'}
           </button>
         ))}
-        <input
-          type={mode === 'HARI' ? 'date' : 'month'}
-          className="search-input"
-          value={periode}
+        <input type={mode === 'HARI' ? 'date' : 'month'} className="search-input" value={periode}
           onChange={(e) => {
             const v = e.target.value;
             if (v) setTanggal(v.length === 7 ? `${v}-01` : v);
-          }}
-        />
+          }} />
       </div>
 
-      <div className="summary-box">
-        <p>Transaksi: <strong>{sah.length}</strong></p>
-        <p>Tunai: <strong>{rupiah(jumlah(sah.filter((o) => o.metodeBayar === 'TUNAI')))}</strong></p>
-        <p>QRIS: <strong>{rupiah(jumlah(sah.filter((o) => o.metodeBayar === 'QRIS')))}</strong></p>
-        <p>Omzet: <strong>{rupiah(omzet)}</strong></p>
-        <p>Pengeluaran: <strong>{rupiah(totalBiaya)}</strong></p>
-        <p>Laba bersih: <strong>{rupiah(omzet - totalBiaya)}</strong></p>
+      <div className="omzet-card">
+        <small>Omzet</small>
+        <strong>{rupiah(omzet)}</strong>
+        <small>{sah.length} transaksi</small>
       </div>
-
+      <div className="stat-grid">
+        {kotak.map(([label, nilai]) => (
+          <div key={label}><small>{label}</small><strong>{rupiah(nilai)}</strong></div>
+        ))}
+      </div>
       <button type="button" className="cat-btn" onClick={() => unduhCsv(periode, pesanan, biaya)}>
         Unduh CSV
       </button>
-      
+
       <h3>Pengeluaran</h3>
-      <form className="summary-box addon-list" onSubmit={simpanBiaya}>
-        <input className="search-input" placeholder="Keterangan" value={keterangan}
+      <form className="summary-box form-biaya" onSubmit={simpanBiaya}>
+        <input placeholder="Keterangan" value={keterangan}
           onChange={(e) => setKeterangan(e.target.value)} />
-        <input className="search-input" type="number" placeholder="Nominal" value={nominal}
+        <input type="number" inputMode="numeric" placeholder="Nominal" value={nominal}
           onChange={(e) => setNominal(e.target.value)} />
-        <button type="submit" className="cat-btn">Catat untuk hari ini</button>
+        <button type="submit" className="btn-primary">Catat untuk hari ini</button>
       </form>
-      <div className="history-list">
-        {biaya.map((p) => (
-          <div key={p.id} className="history-row">
-            <span>{p.tanggal} — {p.keterangan}</span>
-            <span>
-              <strong>{rupiah(p.nominal)}</strong>{' '}
-              <button type="button" onClick={() => {
-                if (window.confirm('Hapus pengeluaran ini?')) pengeluaran.hapus(p.id);
-              }}>Hapus</button>
-            </span>
-          </div>
-        ))}
-      </div>
-      
-      <h3>Reset PIN Pegawai</h3>
-      <div className="addon-list">
-          {PEGAWAI.filter((p) => !p.akses.includes('OWNER')).map((p) => (
-          <button
-            key={p.nama}
-            type="button"
-            className="cat-btn"
-            onClick={() => {
-              if (window.confirm(`Reset PIN ${p.nama}?`))
-                localStorage.removeItem(`notalog_pin_${p.nama}`);
-            }}
-          >
-            {p.nama}
-          </button>
-        ))}
-      </div>
+      {biaya.length > 0 && (
+        <div className="history-list">
+          {biaya.map((p) => (
+            <div key={p.id} className="history-row">
+              <span>{p.keterangan}<small>{p.tanggal}</small></span>
+              <span className="kanan">
+                <strong>{rupiah(p.nominal)}</strong>
+                <button type="button" onClick={() => {
+                  if (window.confirm('Hapus pengeluaran ini?')) pengeluaran.hapus(p.id);
+                }}>Hapus</button>
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
 
       <h3>Riwayat Pesanan</h3>
       <div className="history-list">
@@ -118,16 +103,30 @@ export default function OwnerView({ orders, onBatal }: Props) {
         {pesanan.map((o) => (
           <div key={o.id} className="history-row">
             <span>
-              {o.tanggal} #{o.nomorAntrean} — {o.namaPelanggan} ({o.waktu}, {o.metodeBayar})
-              {o.status === 'BATAL' && ` — BATAL: ${o.alasanBatal}`}
+              #{o.nomorAntrean} {o.namaPelanggan}
+              <small>{o.tanggal} · {o.waktu} · {o.metodeBayar}</small>
+              {o.status === 'BATAL' && <small>BATAL: {o.alasanBatal}</small>}
             </span>
-            <span>
-              <strong>{rupiah(o.total)}</strong>{' '}
+            <span className="kanan">
+              <strong>{rupiah(o.total)}</strong>
               {o.status !== 'BATAL' && (
                 <button type="button" onClick={() => onBatal(o.id)}>Batalkan</button>
               )}
             </span>
           </div>
+        ))}
+      </div>
+
+      <h3>Reset PIN Pegawai</h3>
+      <div className="addon-list">
+        {PEGAWAI.filter((p) => !p.akses.includes('OWNER')).map((p) => (
+          <button key={p.nama} type="button" className="cat-btn"
+            onClick={() => {
+              if (window.confirm(`Reset PIN ${p.nama}?`))
+                localStorage.removeItem(`notalog_pin_${p.nama}`);
+            }}>
+            {p.nama}
+          </button>
         ))}
       </div>
     </main>

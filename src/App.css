@@ -97,3 +97,40 @@ h3 { font-size: 1rem; }
   .cart-melayang { border: none; font-size: 0.95rem; }
 }
 @keyframes naik { from { transform: translateY(100%); } to { transform: none; } }
+
+.omzet-card { display: grid; gap: 4px; margin: 8px 0 10px; padding: 20px; border-radius: 20px; background: var(--hijau); color: #fff; }
+.omzet-card strong { font-size: 2rem; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.stat-grid div { display: grid; gap: 4px; padding: 14px; background: var(--putih); border: 1px solid var(--garis); border-radius: 16px; }
+.stat-grid small, .history-row small { color: var(--redup); }
+.form-biaya { display: grid; gap: 8px; }
+.history-row small { display: block; }
+.history-row .kanan { display: grid; justify-items: end; gap: 4px; white-space: nowrap; }
+
+.jalur { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0; text-align: center; font-size: 0.75rem; color: var(--redup); }
+.jalur span { border-top: 4px solid var(--garis); padding-top: 6px; }
+.jalur .lewat { border-color: var(--hijau); color: var(--hijau); font-weight: 700; }
+.lama { color: var(--merah); font-weight: 700; }
+.animasi { display: flex; justify-content: center; gap: 24px; color: var(--kopi); }
+.uap { animation: uap 1.4s ease-in-out infinite; }
+.wajan { animation: goyang 0.9s ease-in-out infinite; }
+@keyframes uap { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-4px); } }
+@keyframes goyang { 50% { transform: rotate(-8deg); } }
+
+/* LOGIN */
+.login { position: fixed; inset: 0; overflow-y: auto; border-radius: 0; place-items: end center; padding: 16px;
+  background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.75)), url('/suasana-kafe-profitco.jpg') center / cover; }
+.login-box { width: 100%; max-width: 420px; border-radius: 28px; }
+.login-box img { width: 88px; }
+.login-box h2 { color: var(--hijau); }
+.login-box .cat-btn { padding: 12px 16px; font-size: 0.9rem; }
+
+/* header hijau dan login di tengah */
+.header { margin: -16px -16px 16px; padding: 16px; background: var(--hijau); border-radius: 0 0 22px 22px; }
+.brand h1 { color: #fff; }
+.brand small { color: #d5e0da; }
+.btn-keluar { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.login { place-items: center; }
+
+.peringatan { padding: 12px; border-radius: 12px; background: #fdecea; border: 2px solid var(--merah); color: var(--merah); font-weight: 700; animation: getar .4s; }
+@keyframes getar { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }

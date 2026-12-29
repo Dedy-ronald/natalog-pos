@@ -19,7 +19,8 @@ export default function LoginView({ onLogin }: { onLogin: (p: Pegawai) => void }
     if (pin !== pin2) return setPesan('Kedua PIN tidak sama');
       localStorage.setItem(kunci, pin);
     } else if (pin !== pinTersimpan) {
-      return setPesan('PIN salah');
+      setPin('');
+      return setPesan('PIN salah, coba lagi');
     }
     onLogin(dipilih);
   };
@@ -43,12 +44,13 @@ export default function LoginView({ onLogin }: { onLogin: (p: Pegawai) => void }
         </div>
         {dipilih && (
           <form onSubmit={masuk}>
+            {pesan && <div className="peringatan" role="alert">⚠ {pesan}</div>}
             <input
               type="password"
               className="search-input"
               placeholder={pinTersimpan ? 'Masukkan PIN' : 'Buat PIN baru'}
               value={pin}
-              onChange={(e) => setPin(e.target.value)}
+              onChange={(e) => { setPin(e.target.value); setPesan(''); }}
             />
             {!pinTersimpan && (
               <input
@@ -60,7 +62,6 @@ export default function LoginView({ onLogin }: { onLogin: (p: Pegawai) => void }
               />
             )}
             <button type="submit" className="btn-primary">Masuk</button>
-            {pesan && <p>{pesan}</p>}
           </form>
         )}
       </div>

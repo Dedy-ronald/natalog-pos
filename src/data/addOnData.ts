@@ -12,7 +12,7 @@ export const DAFTAR_ADDON: AddOn[] = [
     id: 'saos-mentai',
     nama: 'Saos Mentai',
     harga: 5000,
-    kategori: ['Snacks', 'Mie & Nasi', 'Rice Bowl'],
+    kategori: ['Risol', 'Snacks', 'Mie & Nasi', 'Rice Bowl'],
   },
   {
     id: 'extra-ice',
