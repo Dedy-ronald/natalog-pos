@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Order } from '../types/kasir';
 import { usePengeluaran } from '../hooks/usePengeluaran';
 import { tanggalKerja } from '../utils/tanggal';
+import { unduhCsv } from '../utils/csv';
 
 const rupiah = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
 const jumlah = (daftar: Order[]) => daftar.reduce((sum, o) => sum + o.total, 0);
@@ -67,6 +68,10 @@ export default function OwnerView({ orders, onBatal }: Props) {
         <p>Laba bersih: <strong>{rupiah(omzet - totalBiaya)}</strong></p>
       </div>
 
+      <button type="button" className="cat-btn" onClick={() => unduhCsv(periode, pesanan, biaya)}>
+        Unduh CSV
+      </button>
+      
       <h3>Pengeluaran</h3>
       <form className="summary-box addon-list" onSubmit={simpanBiaya}>
         <input className="search-input" placeholder="Keterangan" value={keterangan}
