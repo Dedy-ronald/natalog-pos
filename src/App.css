@@ -70,3 +70,30 @@ h3 { font-size: 1rem; }
 .login-box img { width: 110px; border-radius: 50%; }
 .login-box .addon-list { justify-content: center; }
 .login-box form { display: grid; gap: 10px; margin-top: 12px; }
+
+/* KASIR: menu ringkas dan panel pesanan */
+.cari-baris { display: flex; gap: 8px; }
+.cari-baris .search-input { flex: 1; }
+.menu-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.menu-row { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px; background: var(--putih); color: var(--teks); border: 1px solid var(--garis); border-radius: 16px; }
+.menu-row:active { transform: scale(0.98); }
+.menu-row.habis { opacity: 0.45; }
+.menu-ikon { display: grid; place-items: center; width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; background: var(--krem); color: var(--kopi); }
+.menu-info { flex: 1; display: grid; gap: 2px; }
+.menu-info small { color: var(--redup); font-weight: 400; }
+.menu-info b { color: var(--hijau); }
+.menu-plus { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; background: var(--hijau); color: #fff; }
+.panel-judul { display: flex; justify-content: space-between; align-items: center; }
+.panel-tutup, .panel-gelap { display: none; }
+.panel-bawah { background: var(--putih); }
+
+@media (max-width: 768px) {
+  .menu-section { padding-bottom: 72px; }
+  .panel-gelap { display: block; position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.5); }
+  .cart-section { display: none; }
+  .cart-section.buka { display: block; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; border-radius: 22px 22px 0 0; animation: naik .25s ease-out; }
+  .panel-tutup { display: block; border: none; background: var(--krem); border-radius: 50%; width: 36px; height: 36px; }
+  .panel-bawah { position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 0 16px 16px; border-top: 1px solid var(--garis); }
+  .cart-melayang { border: none; font-size: 0.95rem; }
+}
+@keyframes naik { from { transform: translateY(100%); } to { transform: none; } }
