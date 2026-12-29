@@ -1,3 +1,4 @@
+// src/App.tsx
 import { useState } from 'react';
 import { MENU_PROFITCO } from './data/menuData';
 import { useKasirLogic } from './hooks/useKasirLogic';
