@@ -134,3 +134,6 @@ h3 { font-size: 1rem; }
 
 .peringatan { padding: 12px; border-radius: 12px; background: #fdecea; border: 2px solid var(--merah); color: var(--merah); font-weight: 700; animation: getar .4s; }
 @keyframes getar { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+.notif { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; padding: 12px 14px; border-radius: 14px; background: #fff4d6; border: 2px solid #d99a1e; animation: getar .4s; }
+.notif button { white-space: nowrap; border: none; border-radius: 10px; padding: 8px 12px; background: var(--hijau); color: #fff; }

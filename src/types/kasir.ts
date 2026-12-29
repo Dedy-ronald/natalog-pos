@@ -41,4 +41,5 @@ export interface Order extends Partial<InfoPesanan>, Partial<Pembayaran> {
   alasanBatal?: string;
   tanggal?: string;
   waktu: string;
+  diantar?: boolean;
 }

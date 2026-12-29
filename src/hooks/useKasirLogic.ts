@@ -103,11 +103,19 @@ export function useKasirLogic() {
     alert(`Pesanan Antrean #${pesananBaru.nomorAntrean} (${pesananBaru.namaPelanggan}) masuk ke Dapur!`);
   };
 
-    const ubahStatusPesanan = (id: string, statusBaru: 'DIPROSES' | 'SELESAI') => {
-      setOrders((prev) =>
-        prev.map((ord) => (ord.id === id ? { ...ord, status: statusBaru } : ord))
-      );
-    };
+  const ubahStatusPesanan = (id: string, statusBaru: 'DIPROSES' | 'SELESAI') => {
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === id
+          ? { ...o, status: statusBaru, diantar: statusBaru === 'SELESAI' ? false : o.diantar }
+          : o
+      )
+    );
+  };
+
+  const tandaiDiantar = (id: string) => {
+    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, diantar: true } : o)));
+  };
     
     const batalkanPesanan = (id: string) => {
     const alasan = window.prompt('Alasan pembatalan?')?.trim();
@@ -123,6 +131,6 @@ export function useKasirLogic() {
     cart, namaPelanggan, setNamaPelanggan, info, setInfo,
     nomorAntreanBerikutnya, antreanAktif, pesananHariIni,
     tambahKeKeranjang, tambahQty, kurangiDariKeranjang, ubahAddOn,
-    buatPesanan, ubahStatusPesanan, batalkanPesanan, orders,
+    buatPesanan, ubahStatusPesanan, batalkanPesanan, orders, tandaiDiantar,
   };
 }

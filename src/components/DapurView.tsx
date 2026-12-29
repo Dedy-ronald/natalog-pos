@@ -77,7 +77,7 @@ export default function DapurView({ antreanAktif, onUbahStatus, onBatal }: Dapur
 
               <div className="order-actions">
                 <button type="button" onClick={() => onUbahStatus(order.id, dibuat ? 'SELESAI' : 'DIPROSES')}>
-                  {dibuat ? 'Selesai Disajikan' : 'Mulai Buat'}
+                  {dibuat ? 'Siap Diantar' : 'Mulai Buat'}
                 </button>
                 <button type="button" className="btn-batal" onClick={() => onBatal(order.id)}>
                   Batalkan

@@ -10,6 +10,7 @@ import OwnerView from './components/OwnerView';
 import './App.css';
 import LoginView from './components/LoginView';
 import { PEGAWAI, type Pegawai, type Tab } from './data/pegawaiData';
+import NotifAntar from './components/NotifAntar';
 
 export default function App() {
   const [user, setUser] = useState<Pegawai | null>(
@@ -39,6 +40,8 @@ export default function App() {
         user={user}
         onKeluar={keluar}
       />
+
+        <NotifAntar orders={kasir.orders} onDiantar={kasir.tandaiDiantar} />
 
         {activeTab === 'KASIR' && (
         <KasirView
