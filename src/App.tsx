@@ -7,10 +7,27 @@ import KasirView from './components/KasirView';
 import DapurView from './components/DapurView';
 import OwnerView from './components/OwnerView';
 import './App.css';
+import LoginView from './components/LoginView';
+import { PEGAWAI, type Pegawai, type Tab } from './data/pegawaiData';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'KASIR' | 'DAPUR' | 'OWNER'>('KASIR');
+  const [user, setUser] = useState<Pegawai | null>(
+    () => PEGAWAI.find((p) => p.nama === sessionStorage.getItem('notalog_user')) ?? null
+  );
+  const [activeTab, setActiveTab] = useState<Tab>(user?.akses[0] ?? 'KASIR');
   const kasir = useKasirLogic();
+
+  const login = (p: Pegawai) => {
+    sessionStorage.setItem('notalog_user', p.nama);
+    setUser(p);
+    setActiveTab(p.akses[0]);
+  };
+  const keluar = () => {
+    sessionStorage.removeItem('notalog_user');
+    setUser(null);
+  };
+
+  if (!user) return <LoginView onLogin={login} />;
 
   return (
     <div className="container">
@@ -18,9 +35,11 @@ export default function App() {
         activeTab={activeTab}
         jumlahAntrean={kasir.antreanAktif.length}
         onTabChange={setActiveTab}
+        user={user}
+        onKeluar={keluar}
       />
 
-            {activeTab === 'KASIR' && (
+        {activeTab === 'KASIR' && (
         <KasirView
           menuList={MENU_PROFITCO}
           cart={kasir.cart}
@@ -31,7 +50,7 @@ export default function App() {
           onKurangiCart={kasir.kurangiDariKeranjang}
           onTambahQty={kasir.tambahQty}
           onUbahAddOn={kasir.ubahAddOn}
-          onBuatPesanan={kasir.buatPesanan}
+                    onBuatPesanan={(bayar) => kasir.buatPesanan({ ...bayar, kasir: user.nama })}
           info={kasir.info}
           onInfoChange={kasir.setInfo}
         />

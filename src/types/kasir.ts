@@ -28,6 +28,7 @@ export interface Pembayaran {
   metodeBayar: 'TUNAI' | 'QRIS';
   uangDiterima: number;
   kembalian: number;
+  kasir?: string;
 }
 
 export interface Order extends Partial<InfoPesanan>, Partial<Pembayaran> {

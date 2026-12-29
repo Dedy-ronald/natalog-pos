@@ -1,42 +1,29 @@
-// src/components/header.tsx
 import { TOKO_CONFIG } from '../config/tokoConfig';
+import type { Pegawai, Tab } from '../data/pegawaiData';
 
 interface HeaderProps {
-  activeTab: 'KASIR' | 'DAPUR' | 'OWNER';
+  user: Pegawai;
+  activeTab: Tab;
   jumlahAntrean: number;
-  onTabChange: (tab: 'KASIR' | 'DAPUR' | 'OWNER') => void;
+  onTabChange: (tab: Tab) => void;
+  onKeluar: () => void;
 }
 
-export default function Header({
-  activeTab,
-  jumlahAntrean,
-  onTabChange,
-}: HeaderProps) {
+export default function Header({ user, activeTab, jumlahAntrean, onTabChange, onKeluar }: HeaderProps) {
+  const label = { KASIR: 'Kasir', DAPUR: `Dapur (${jumlahAntrean})`, OWNER: 'Owner' };
   return (
     <header className="header">
       <h1 className="brand">
-        <img src={TOKO_CONFIG.logo} alt={`Logo ${TOKO_CONFIG.namaUsaha}`} />
+        <img src={TOKO_CONFIG.logo} alt="Logo" />
         <span>Kasir {TOKO_CONFIG.namaUsaha}</span>
       </h1>
       <nav className="nav-tabs">
-        <button
-          className={activeTab === 'KASIR' ? 'active' : ''}
-          onClick={() => onTabChange('KASIR')}
-        >
-          1. Kasir
-        </button>
-        <button
-          className={activeTab === 'DAPUR' ? 'active' : ''}
-          onClick={() => onTabChange('DAPUR')}
-        >
-          2. Dapur ({jumlahAntrean})
-        </button>
-        <button
-          className={activeTab === 'OWNER' ? 'active' : ''}
-          onClick={() => onTabChange('OWNER')}
-        >
-          3. Owner
-        </button>
+        {user.akses.map((tab) => (
+          <button key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => onTabChange(tab)}>
+            {label[tab]}
+          </button>
+        ))}
+        <button onClick={onKeluar}>Keluar ({user.nama})</button>
       </nav>
     </header>
   );

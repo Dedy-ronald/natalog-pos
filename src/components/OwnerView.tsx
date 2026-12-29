@@ -3,6 +3,7 @@ import type { Order } from '../types/kasir';
 import { usePengeluaran } from '../hooks/usePengeluaran';
 import { tanggalKerja } from '../utils/tanggal';
 import { unduhCsv } from '../utils/csv';
+import { PEGAWAI } from '../data/pegawaiData';
 
 const rupiah = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
 const jumlah = (daftar: Order[]) => daftar.reduce((sum, o) => sum + o.total, 0);
@@ -91,6 +92,23 @@ export default function OwnerView({ orders, onBatal }: Props) {
               }}>Hapus</button>
             </span>
           </div>
+        ))}
+      </div>
+      
+      <h3>Reset PIN Pegawai</h3>
+      <div className="addon-list">
+          {PEGAWAI.filter((p) => !p.akses.includes('OWNER')).map((p) => (
+          <button
+            key={p.nama}
+            type="button"
+            className="cat-btn"
+            onClick={() => {
+              if (window.confirm(`Reset PIN ${p.nama}?`))
+                localStorage.removeItem(`notalog_pin_${p.nama}`);
+            }}
+          >
+            {p.nama}
+          </button>
         ))}
       </div>
 
