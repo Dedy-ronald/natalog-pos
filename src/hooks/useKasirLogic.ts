@@ -123,6 +123,6 @@ export function useKasirLogic() {
     cart, namaPelanggan, setNamaPelanggan, info, setInfo,
     nomorAntreanBerikutnya, antreanAktif, pesananHariIni,
     tambahKeKeranjang, tambahQty, kurangiDariKeranjang, ubahAddOn,
-    buatPesanan, ubahStatusPesanan, batalkanPesanan,
+    buatPesanan, ubahStatusPesanan, batalkanPesanan, orders,
   };
 }

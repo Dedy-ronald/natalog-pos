@@ -46,7 +46,7 @@ export default function App() {
       )}
 
       {activeTab === 'OWNER' && (
-        <OwnerView pesananHariIni={kasir.pesananHariIni} onBatal={kasir.batalkanPesanan} />
+        <OwnerView orders={kasir.orders} onBatal={kasir.batalkanPesanan} />
       )}
       <Footer />
     </div>
